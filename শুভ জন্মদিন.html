@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>শুভ জন্মদিন</title>
+<meta name="claude:search" content="An interactive Bengali birthday greeting page. Tap through an envelope, a candle, a photo album, a letter, hanging notes, gift coupons and a final wish, with falling petals. Cream and deep red scrapbook look.">
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#fbf4ea;--card:#fffdf8;--red:#8c1c2f;--rose:#c4596a;--gold:#b08a4a;--ink:#47272a;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(circle at 0 0,#8c1c2f55,transparent 35%),radial-gradient(circle at 100% 100%,#8c1c2f66,transparent 40%),var(--paper);color:var(--ink);font:17px/1.7 'Hind Siliguri',sans-serif;overflow:hidden}
+section{display:none;height:100%;overflow:auto;padding:36px 22px;text-align:center}
+section.on{display:block;animation:in .9s ease}
+@keyframes in{from{opacity:0;transform:scale(.94)}}
+h1,h2{font-family:'Galada',cursive;color:var(--red);font-weight:400;line-height:1.4}
+h1{font-size:2.8rem}h2{font-size:2rem;margin-bottom:18px}
+button{font:600 1rem 'Hind Siliguri',sans-serif;cursor:pointer;color:inherit}
+.go{background:var(--red);color:#fff;border:0;border-radius:30px;padding:10px 28px;margin:26px 0}
+.env{position:relative;display:block;width:250px;height:165px;margin:60px auto 24px;background:#f1e3cd;border:0;box-shadow:0 14px 30px #5a1a2240;perspective:600px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px) rotate(-1.5deg)}}
+.flap{position:absolute;inset:0 0 auto;height:95px;background:#e8d3b4;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s}
+.seal{position:absolute;left:101px;top:65px;width:48px;height:48px;border-radius:50%;background:radial-gradient(#b23a4c,#6d1020);color:#f6d9a8;line-height:48px;transition:opacity .3s}
+.rib{position:absolute;background:var(--red);left:0;right:0;top:82px;height:13px;transition:.7s}
+.open .flap{transform:rotateX(180deg)}.open .seal{opacity:0}.open .rib{transform:translateX(120vw)}
+.pol{display:inline-block;background:var(--card);padding:12px 12px 36px;box-shadow:0 10px 24px #5a1a2233;transform:rotate(-3deg)}
+.night{width:190px;height:200px;background:#2a1012;position:relative}
+.wax{position:absolute;left:80px;bottom:25px;width:30px;height:90px;background:linear-gradient(90deg,#d9b98c,#fff0d6,#cfa977);border-radius:4px}
+.fl{position:absolute;left:84px;bottom:118px;width:22px;height:38px;border-radius:50% 50% 45% 45%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 70%,#fff,#ffd45a 40%,#ff7a1a);box-shadow:0 0 45px 18px #ffa53088;animation:flick .25s infinite alternate}
+@keyframes flick{to{transform:scale(.9,1.08) rotate(3deg)}}
+.out .fl{display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:360px;margin:auto}
+.grid .pol{border:0;transition:transform .3s}
+.grid .pol:nth-child(even){transform:rotate(3deg)}
+.ph{display:block;width:100%;aspect-ratio:1;background:linear-gradient(140deg,#e9b7ab,#8c1c2f);object-fit:cover;color:#fff;font-size:2.4rem;line-height:3.4}
+#big{position:fixed;inset:0;background:#2a1012d9;display:none;place-items:center;z-index:5}
+#big .pol{width:min(80vw,340px)}
+.letter{background:var(--card);text-align:left;padding:26px 22px;max-width:400px;margin:auto;min-height:260px;white-space:pre-line;box-shadow:0 8px 26px #5a1a2233}
+.line{position:relative;border-top:4px solid var(--red);display:flex;justify-content:space-around;max-width:400px;margin:0 auto 40px}
+.note{width:44%;min-height:140px;margin-top:18px;padding:14px 10px;background:var(--card);border:0;box-shadow:0 8px 18px #5a1a2233;transform-origin:top center;animation:sway 3s ease-in-out infinite alternate;position:relative}
+.note:before{content:"";position:absolute;left:50%;top:-22px;height:22px;border-left:2px solid var(--gold)}
+.note:nth-child(2){animation-delay:-1.6s}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.gift{display:block;width:100%;max-width:340px;margin:0 auto 16px;padding:24px 16px;background:var(--card);border:2px dashed var(--gold);border-radius:12px}
+.flip{animation:flip .6s}@keyframes flip{50%{transform:rotateY(90deg)}}
+.petal{position:fixed;top:-20px;width:12px;height:16px;border-radius:80% 0;background:var(--rose);pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(50px,108vh) rotate(500deg)}}
+html::before,html::after,body::before,body::after{content:"";position:fixed;width:clamp(100px,32vw,190px);aspect-ratio:1;pointer-events:none;z-index:4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cpath d='M0 150Q10 60 150 0' fill='none' stroke='%2366734a' stroke-width='3'/%3E%3Cg fill='%237d8c5c'%3E%3Cellipse cx='100' cy='25' rx='22' ry='9' transform='rotate(20 100 25)'/%3E%3Cellipse cx='25' cy='100' rx='9' ry='22' transform='rotate(-20 25 100)'/%3E%3Cellipse cx='70' cy='62' rx='20' ry='8' transform='rotate(40 70 62)'/%3E%3Cellipse cx='12' cy='132' rx='8' ry='18'/%3E%3C/g%3E%3Cdefs%3E%3Cg id='r'%3E%3Ccircle r='28' fill='%238c1c2f'/%3E%3Cpath d='M-22 4Q-18 26 5 22Q26 18 22-6Q14 14-4 14Q-18 14-22 4ZM-16-12Q0-28 16-12Q0-18-16-12Z' fill='%23c4596a'/%3E%3Cpath d='M-10 0Q-8-14 6-10Q16 0 4 8Q-6 10-4 0Q0-6 6-2' fill='none' stroke='%23f0b4bc' stroke-width='3'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23r' x='34' y='34'/%3E%3Cuse href='%23r' transform='translate(78 18) scale(.6)'/%3E%3Cuse href='%23r' transform='translate(17 80) scale(.55)'/%3E%3Cg fill='%23fff8ec' stroke='%23b08a4a'%3E%3Ccircle cx='65' cy='42' r='6'/%3E%3Ccircle cx='42' cy='70' r='5'/%3E%3Ccircle cx='118' cy='10' r='5'/%3E%3Ccircle cx='8' cy='112' r='4'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+html::before{top:0;left:0}html::after{top:0;right:0;transform:scaleX(-1)}body::before{bottom:0;left:0;transform:scaleY(-1)}body::after{bottom:0;right:0;transform:scale(-1)}
+section{padding-top:90px!important;padding-bottom:110px!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<section class="on"><h2 id="for"></h2><button class="env" id="env" aria-label="খাম খুলুন"><span class="flap"></span><span class="rib"></span><span class="seal">♥</span></button><p>খামটা ছুঁয়ে খোলো</p></section>
+<section><h2>তোমার জন্য একটা মোমবাতি</h2><div class="pol" id="candle"><div class="night"><div class="fl"></div><div class="wax"></div></div></div><p id="wish">চোখ বন্ধ করে মনে মনে কিছু চাও</p><button class="go" id="blow">ফুঁ দাও</button><div id="hbd" hidden><h1>শুভ জন্মদিন</h1><h2 id="nm"></h2><button class="go next">সামনে চলো</button></div></section>
+<section><h2>স্মৃতির পাতা</h2><div class="grid" id="grid"></div><button class="go next">চিঠিটা পড়ো</button></section>
+<section><h2>তোমার জন্য চিঠি</h2><div class="letter" id="letter"></div><button class="go next">আরও আছে</button></section>
+<section><h2>ছোট চিরকুট</h2><div id="notes"></div><button class="go next">উপহার দেখো</button></section>
+<section><h2>উপহার</h2><p>একটা একটা করে ছুঁয়ে দেখো</p><div id="gifts"></div><button class="go next">শেষ পাতা</button></section>
+<section><h1>আবারও শুভ জন্মদিন</h1><h2 id="end"></h2><p>ভালো থেকো সবসময়।</p><p id="from"></p><button class="go" id="again">আবার দেখো</button></section>
+<div id="big"></div>
+<script>
+// নিজের মতো বদলান
+const C={name:"প্রিয় মানুষ",from:"তোমার আপনজন",
+photos:["","","",""],
+letter:"প্রিয়,\n\nতোমার হাসিটা আমার দিনগুলোকে সুন্দর করে। পাশে থাকার জন্য ধন্যবাদ। নতুন বছরে তোমার সব স্বপ্ন একটু একটু করে সত্যি হোক।\n\nশুভ জন্মদিন!",
+notes:["তোমার হাসি আমার খুব প্রিয়","তুমি পাশে থাকলে সব সহজ লাগে","তোমার যত্ন আমি কখনো ভুলি না","আরও অনেক গল্প বাকি"],
+gifts:["এক বিকেল ঘোরাঘুরি","পছন্দের খাবার","একটা ইচ্ছা পূরণ"]};
+const $=id=>document.getElementById(id),S=[...document.querySelectorAll('section')];
+let i=0,t;
+$('for').textContent=C.name+"-এর জন্য";$('nm').textContent=$('end').textContent=C.name;$('from').textContent="ইতি, "+C.from;
+function petals(n){for(let k=0;k<n;k++){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.animationDuration=3+Math.random()*4+'s';p.style.animationDelay=Math.random()*2+'s';document.body.append(p);setTimeout(()=>p.remove(),10000)}}
+function show(n){S[i].classList.remove('on');i=n;S[i].classList.add('on');S[i].scrollTop=0;petals(i==6?50:10);
+clearInterval(t);if(i==3){const a=[...C.letter];let k=0;$('letter').textContent='';t=setInterval(()=>{$('letter').textContent+=a[k++]||'';if(k>=a.length)clearInterval(t)},45)}}
+document.querySelectorAll('.next').forEach(b=>b.onclick=()=>show(i+1));
+$('env').onclick=e=>{const b=e.currentTarget;if(b.classList.contains('open'))return;b.classList.add('open');petals(20);setTimeout(()=>show(1),1500)};
+$('blow').onclick=()=>{$('candle').classList.add('out');$('wish').textContent='তোমার ইচ্ছাটা পূরণ হোক';$('blow').hidden=true;$('hbd').hidden=false;petals(50)};
+C.photos.forEach((src,k)=>{const b=document.createElement('button');b.className='pol';b.setAttribute('aria-label','ছবি বড় করো');b.innerHTML=src?`<img class="ph" src="${src}" alt="">`:'<span class="ph">♥</span>';b.onclick=()=>{$('big').innerHTML='<div class="pol">'+b.innerHTML+'</div>';$('big').style.display='grid'};$('grid').append(b)});
+$('big').onclick=()=>$('big').style.display='none';
+for(let k=0;k<C.notes.length;k+=2){const d=document.createElement('div');d.className='line';C.notes.slice(k,k+2).forEach(x=>{const n=document.createElement('div');n.className='note';n.textContent=x;d.append(n)});$('notes').append(d)}
+C.gifts.forEach(g=>{const b=document.createElement('button');b.className='gift';b.textContent='🎁 খুলে দেখো';b.onclick=()=>{b.classList.add('flip');setTimeout(()=>b.textContent=g,300);petals(8)};$('gifts').append(b)});
+$('again').onclick=()=>{$('env').classList.remove('open');$('candle').classList.remove('out');$('blow').hidden=false;$('hbd').hidden=true;$('wish').textContent='চোখ বন্ধ করে মনে মনে কিছু চাও';document.querySelectorAll('.gift').forEach(b=>{b.textContent='🎁 খুলে দেখো';b.classList.remove('flip')});show(0)};
+</script></body></html>
